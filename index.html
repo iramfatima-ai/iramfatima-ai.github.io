@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | Construction Management</title>
+<style>
+  :root { --dark:#1f2933; --accent:#f2a900; --bg:#f7f5f0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--dark); line-height:1.6; }
+  nav { position:sticky; top:0; background:var(--dark); padding:12px; display:flex; flex-wrap:wrap; justify-content:center; gap:18px; }
+  nav a { color:#fff; text-decoration:none; }
+  header { text-align:center; padding:64px 16px; border-bottom:10px solid var(--accent); }
+  h1 { font-size:2.4rem; }
+  h2 { margin-bottom:16px; border-left:6px solid var(--accent); padding-left:10px; }
+  section { max-width:820px; margin:auto; padding:40px 16px; }
+  button, .btn { display:inline-block; background:var(--accent); color:var(--dark); border:0; border-radius:6px; padding:10px 16px; margin:6px 4px; cursor:pointer; font-weight:600; font-size:1rem; text-decoration:none; }
+  button.off { background:#ddd; }
+  .tags span { display:inline-block; background:#fff; border:1px solid #ccc; border-radius:20px; padding:6px 14px; margin:4px; }
+  details { background:#fff; border-radius:8px; padding:14px; margin-bottom:12px; box-shadow:0 1px 4px #0002; }
+  summary { cursor:pointer; font-weight:600; }
+  .row { display:grid; grid-template-columns:150px 1fr; gap:8px; margin:8px 0; align-items:center; }
+  .bar { background:var(--dark); height:18px; border-radius:4px; margin-left:var(--start); width:var(--len); }
+  .axis { display:flex; justify-content:space-between; margin-left:158px; font-size:.8rem; }
+  [hidden] { display:none !important; }
+  @media print { nav, button, .btn { display:none; } header { padding:10px; } section { padding:10px 0; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
+  <a href="#projects">Projects</a><a href="#timeline">Timeline</a><a href="#contact">Contact</a>
+</nav>
+
+<header>
+  <h1>Your Name</h1>
+  <p>Construction Management Student | Seeking a Summer 2027 Internship</p>
+  <button onclick="window.print()">Save as PDF</button>
+  <a class="btn" href="#contact">Contact Me</a>
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>I have completed two semesters of [your degree] and want to learn how projects are planned and run on site. I am especially interested in [area, e.g. estimating or site supervision].</p>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <p><strong>[Degree], [College Name]</strong><br>Expected graduation: [Year] | CGPA: [X.X]<br>Subjects: [Subject 1], [Subject 2], [Subject 3]</p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <button class="filter" data-f="all">All</button>
+  <button class="filter off" data-f="design">Design</button>
+  <button class="filter off" data-f="estimate">Estimating</button>
+  <button class="filter off" data-f="site">Site</button>
+  <div class="tags">
+    <span data-c="design">AutoCAD (learning)</span>
+    <span data-c="design">Reading drawings</span>
+    <span data-c="estimate">MS Excel</span>
+    <span data-c="estimate">Quantity estimation</span>
+    <span data-c="site">Basic surveying</span>
+    <span data-c="site">Site safety basics</span>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <details>
+    <summary>Residential Floor Plan</summary>
+    <p>[What you made, your role, tools used, what you learned.]</p>
+    <!-- To add a photo: <img src="plan.jpg" alt="Floor plan" style="max-width:100%"> -->
+  </details>
+  <details>
+    <summary>Material Quantity Estimate</summary>
+    <p>[What you estimated, method used, result.]</p>
+  </details>
+  <details>
+    <summary>Site Visit Report</summary>
+    <p>[Site, what you observed, what you learned.]</p>
+  </details>
+</section>
+
+<section id="timeline">
+  <h2>My Schedule So Far</h2>
+  <!-- --start is where a bar begins, --len is how long it is (% of the width) -->
+  <div class="axis"><span>Start of Sem 1</span><span>End of Sem 2</span></div>
+  <div class="row"><span>Semester 1</span><div class="bar" style="--start:0%;--len:50%"></div></div>
+  <div class="row"><span>Semester 2</span><div class="bar" style="--start:50%;--len:50%"></div></div>
+  <div class="row"><span>[Club / course]</span><div class="bar" style="--start:30%;--len:40%"></div></div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:you@example.com">you@example.com</a><br>
+  Phone: [Your number]<br>
+  LinkedIn: <a href="https://www.linkedin.com/">[your profile link]</a></p>
+</section>
+
+<script>
+  const filters = document.querySelectorAll('.filter');
+  filters.forEach(b => b.onclick = () => {
+    filters.forEach(x => x.classList.toggle('off', x !== b));
+    document.querySelectorAll('.tags span').forEach(s =>
+      s.hidden = b.dataset.f !== 'all' && s.dataset.c !== b.dataset.f);
+  });
+  // Open all project cards when printing, then restore them
+  let closed = [];
+  onbeforeprint = () => {
+    closed = [...document.querySelectorAll('details:not([open])')];
+    closed.forEach(d => d.open = true);
+  };
+  onafterprint = () => closed.forEach(d => d.open = false);
+</script>
+</body>
+</html>
